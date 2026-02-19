@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>ROCK PAPER SCISSORS GAME </h2>
+  <button onclick="play('rock')">Rock</button>
+  <button onclick="play('paper')">Paper</button>
+  <button onclick="play('scissors')">Scissors</button>
+  <h3 id="result">Result: </h3>
+  <script>  
+    function play(YOU) { 
+      let choices = ["rock", "paper", "scissors"];
+      let AI = choices[Math.floor(Math.random() * 3)];                                     
+      let resultText = "AI: " + AI + " | ";
+      if (YOU === AI) {  
+        resultText += "Draw!";
+      }  
+      else if (
+        (YOU === "rock" && AI === "scissors") ||
+        (YOU === "paper" && AI === "rock") ||
+        (YOU === "scissors" && AI === "paper")
+      ) {
+        resultText += "YOU Win!"; 
+      }    
+      else {
+        resultText += "AI Wins!";
+      } 
+      document.getElementById("result").textContent=resultText;
+
+    }
+  </script>
+</body>
+</html>  
+
+
+
+ 
